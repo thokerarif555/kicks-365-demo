@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KICKS 365 — A fictional luxury streetwear footwear e-commerce demo showcasing modern sneaker browsing, filtering, quick view, and local shopping cart features.">
+  <meta name="theme-color" content="#0D0D0D">
+  <title>KICKS 365 — Premium Footwear Store Demo</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230D0D0D'/%3E%3Cpath d='M9 7v18M9 16l9-9M13.5 13.5L22 25' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='square'/%3E%3Ccircle cx='23.5' cy='8.5' r='3' fill='%23FF4D00'/%3E%3C/svg%3E">
+
+  <!-- Modern streetwear typography with system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Announcement Banner -->
+  <div class="announcement-bar" role="region" aria-label="Seasonal promotion">
+    <div class="container announcement-inner">
+      <span class="announcement-dot" aria-hidden="true"></span>
+      <p class="announcement-text">
+        <strong>NEW SEASON. NEW ENERGY.</strong>
+        <span class="announcement-sep" aria-hidden="true">&middot;</span>
+        <span>Illustrative Demo Storefront &mdash; Fictional Products &amp; Pricing</span>
+      </p>
+      <a class="announcement-link" href="#catalog" data-filter-trigger="new">Explore Drops</a>
+    </div>
+  </div>
+
+  <!-- Sticky Black Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand-logo" href="#home" aria-label="KICKS 365 Home">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="4" fill="#181818" stroke="rgba(255,255,255,0.16)"/>
+          <path d="M9.5 7.5v17M9.5 16l8.5-8.5M13.5 14l8.5 10.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="square"/>
+          <circle cx="23.5" cy="8.5" r="2.6" fill="#FF4D00"/>
+        </svg>
+        <span class="brand-text">KICKS <span class="brand-accent">365</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a class="nav-link is-active" href="#home" data-nav="home" aria-current="true">Home</a></li>
+          <li><a class="nav-link" href="#catalog" data-filter-trigger="Men">Men</a></li>
+          <li><a class="nav-link" href="#catalog" data-filter-trigger="Women">Women</a></li>
+          <li><a class="nav-link" href="#catalog" data-filter-trigger="Sneakers">Sneakers</a></li>
+          <li><a class="nav-link" href="#catalog" data-filter-trigger="Sports">Sports Shoes</a></li>
+          <li><a class="nav-link" href="#catalog" data-filter-trigger="new">New Arrivals</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="search-open-btn" aria-label="Search products">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.6-3.6"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn bag-btn" id="cart-open-btn" aria-label="Open shopping bag, 0 items">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 7h12l1 13H5L6 7z"/>
+            <path d="M9 7a3 3 0 0 1 6 0"/>
+          </svg>
+          <span class="bag-count" id="cart-count" aria-hidden="true">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+          aria-expanded="false"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="home" class="hero" aria-label="Hero showcase">
+      <div class="hero-media" aria-hidden="true">
+        <img
+          src="assets/hero.webp"
+          alt="Sculptural bone-white, charcoal, and orange streetwear sneaker suspended over an obsidian concrete plinth"
+          class="hero-img"
+          width="1344"
+          height="756"
+          fetchpriority="high"
+          decoding="async"
+        >
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-container">
+        <div class="hero-content">
+          <span class="hero-banner-tag">
+            <span class="hero-tag-accent">NEW SEASON.</span>
+            <span>NEW ENERGY.</span>
+          </span>
+          <h1 class="hero-title">
+            STEP INTO<br>
+            YOUR STYLE<span class="accent-dot">.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Discover footwear that moves with your lifestyle.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-primary" data-filter-trigger="All">
+              <span>Shop Collection</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="#catalog" class="btn btn-outline-light" data-filter-trigger="Sneakers">
+              <span>Explore Sneakers</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-stats" aria-label="Demo collection overview">
+          <div class="hero-stat">
+            <span class="hero-stat-num">12</span>
+            <span class="hero-stat-label">Demo Silhouettes</span>
+          </div>
+          <div class="hero-stat-divider" aria-hidden="true"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">UK 6&ndash;10</span>
+            <span class="hero-stat-label">Interactive Sizing</span>
+          </div>
+          <div class="hero-stat-divider" aria-hidden="true"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">100%</span>
+            <span class="hero-stat-label">Client-Side Demo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Categories -->
+    <section id="categories" class="section categories-section" aria-labelledby="categories-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Browse by Category</p>
+            <h2 id="categories-heading" class="section-title">Shop the Lineup</h2>
+          </div>
+          <p class="section-sub">
+            Select any category below to instantly filter the product showcase.
+          </p>
+        </div>
+
+        <div class="categories-grid">
+          <button type="button" class="category-card" data-filter-trigger="Men">
+            <div class="category-img-wrap">
+              <img src="assets/volt-runner.webp" alt="Men's black and white athletic runner" width="880" height="660" loading="lazy" decoding="async">
+            </div>
+            <div class="category-info">
+              <span class="category-name">Men&rsquo;s Footwear</span>
+              <span class="category-action" aria-hidden="true">Shop &rarr;</span>
+            </div>
+          </button>
+
+          <button type="button" class="category-card" data-filter-trigger="Women">
+            <div class="category-img-wrap">
+              <img src="assets/blush-luxe.webp" alt="Women's soft blush-ivory low-top leather sneaker" width="880" height="660" loading="lazy" decoding="async">
+            </div>
+            <div class="category-info">
+              <span class="category-name">Women&rsquo;s Footwear</span>
+              <span class="category-action" aria-hidden="true">Shop &rarr;</span>
+            </div>
+          </button>
+
+          <button type="button" class="category-card" data-filter-trigger="Running">
+            <div class="category-img-wrap">
+              <img src="assets/aero-pulse.webp" alt="Lightweight white and grey mesh running shoe" width="880" height="660" loading="lazy" decoding="async">
+            </div>
+            <div class="category-info">
+              <span class="category-name">Running Shoes</span>
+              <span class="category-action" aria-hidden="true">Shop &rarr;</span>
+            </div>
+          </button>
+
+          <button type="button" class="category-card" data-filter-trigger="Sneakers">
+            <div class="category-img-wrap">
+              <img src="assets/mono-court.webp" alt="Minimalist chalk leather casual court sneaker with gum sole" width="880" height="660" loading="lazy" decoding="async">
+            </div>
+            <div class="category-info">
+              <span class="category-name">Casual Sneakers</span>
+              <span class="category-action" aria-hidden="true">Shop &rarr;</span>
+            </div>
+          </button>
+
+          <button type="button" class="category-card" data-filter-trigger="Sports">
+            <div class="category-img-wrap">
+              <img src="assets/stealth-lime.webp" alt="Black performance sports shoe with lime heel accent" width="880" height="660" loading="lazy" decoding="async">
+            </div>
+            <div class="category-info">
+              <span class="category-name">Sports Shoes</span>
+              <span class="category-action" aria-hidden="true">Shop &rarr;</span>
+            </div>
+          </button>
+
+          <button type="button" class="category-card" data-filter-trigger="Streetwear">
+            <div class="category-img-wrap">
+              <img src="assets/cobalt-drift.webp" alt="Ice grey and cobalt streetwear runner silhouette" width="880" height="660" loading="lazy" decoding="async">
+            </div>
+            <div class="category-info">
+              <span class="category-name">Streetwear Collection</span>
+              <span class="category-action" aria-hidden="true">Shop &rarr;</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products & Interactive Filter / Search / Sort -->
+    <section id="catalog" class="section section-surface catalog-section" aria-labelledby="catalog-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Illustrative Demo Catalog</p>
+            <h2 id="catalog-heading" class="section-title">Featured Footwear</h2>
+          </div>
+          <p class="catalog-count" id="catalog-count" aria-live="polite">Showing 12 of 12 pairs</p>
+        </div>
+
+        <!-- Filter & Control Toolbar -->
+        <div class="filter-toolbar" role="region" aria-label="Filter and sort products">
+          <div class="filter-pills" id="filter-pills" role="group" aria-label="Category filters">
+            <button type="button" class="filter-pill is-active" data-filter="All" aria-pressed="true">All Products</button>
+            <button type="button" class="filter-pill" data-filter="Men" aria-pressed="false">Men</button>
+            <button type="button" class="filter-pill" data-filter="Women" aria-pressed="false">Women</button>
+            <button type="button" class="filter-pill" data-filter="Sneakers" aria-pressed="false">Sneakers</button>
+            <button type="button" class="filter-pill" data-filter="Running" aria-pressed="false">Running</button>
+            <button type="button" class="filter-pill" data-filter="Sports" aria-pressed="false">Sports</button>
+          </div>
+
+          <div class="filter-controls">
+            <div class="inline-search">
+              <svg class="inline-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M20 20l-3.6-3.6"/>
+              </svg>
+              <label for="inline-search-input" class="visually-hidden">Search products by name</label>
+              <input
+                type="search"
+                id="inline-search-input"
+                class="search-input"
+                placeholder="Search sneakers..."
+                autocomplete="off"
+              >
+            </div>
+
+            <div class="sort-wrap">
+              <label for="sort-select" class="visually-hidden">Sort products</label>
+              <select id="sort-select" class="sort-select">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating-desc">Highest Rated</option>
+                <option value="discount-desc">Biggest Discount</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Extra Tag Banner (for Streetwear / New Arrivals) -->
+        <div class="active-tag-bar" id="active-tag-bar" hidden>
+          <span class="active-tag-label">Viewing: <strong id="active-tag-name"></strong></span>
+          <button type="button" class="clear-tag-btn" id="clear-tag-btn">Clear &times;</button>
+        </div>
+
+        <!-- Dynamic Product Grid rendered by script.js -->
+        <div class="product-grid" id="product-grid" aria-label="Product listing"></div>
+
+        <!-- Empty Search/Filter State -->
+        <div class="empty-state" id="catalog-empty" hidden>
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.6-3.6M8.5 11h5"/>
+          </svg>
+          <h3>No matching pairs found</h3>
+          <p>Try clearing your search or switching back to all demo products.</p>
+          <button type="button" class="btn btn-primary" id="reset-filters-btn">Reset Filters</button>
+        </div>
+
+        <p class="catalog-disclaimer">
+          All product names, prices in INR, discounts, and star ratings are fictional demonstration values.
+        </p>
+      </div>
+    </section>
+
+    <!-- Full-Width Promotional Banner -->
+    <section class="promo-section" aria-labelledby="promo-heading">
+      <div class="promo-media" aria-hidden="true">
+        <img
+          src="assets/promo.webp"
+          alt="Pair of minimalist off-white leather and charcoal suede sneakers resting on dark basalt blocks"
+          width="1344"
+          height="756"
+          loading="lazy"
+          decoding="async"
+        >
+        <div class="promo-scrim"></div>
+      </div>
+
+      <div class="container promo-container">
+        <div class="promo-content">
+          <span class="promo-eyebrow">Curated Rotation</span>
+          <h2 id="promo-heading" class="promo-title">FIND YOUR<br>PERFECT PAIR.</h2>
+          <p class="promo-text">Great footwear. Great everyday experiences.</p>
+          <a href="#catalog" class="btn btn-accent" data-filter-trigger="All">
+            <span>Explore Collection</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Shop With Us (Demo Feature Highlights) -->
+    <section class="section benefits-section" aria-labelledby="benefits-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Storefront Experience</p>
+            <h2 id="benefits-heading" class="section-title">Why Shop With Us</h2>
+          </div>
+          <p class="section-sub">
+            Illustrative demonstration features showing how a modern retail store communicates value.
+          </p>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M12 2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17l-5.9 3 1.2-6.5L2.5 8.9 9.1 8 12 2z"/>
+              </svg>
+            </span>
+            <h3 class="benefit-title">Premium Selection</h3>
+            <p class="benefit-desc">Clean, studio-lit merchandising that elevates every silhouette from casual low-tops to performance runners.</p>
+          </article>
+
+          <article class="benefit-card">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/>
+              </svg>
+            </span>
+            <h3 class="benefit-title">Modern Collections</h3>
+            <p class="benefit-desc">Organized into intuitive categories, quick filters, and seasonal drop spotlights built for fast discovery.</p>
+          </article>
+
+          <article class="benefit-card">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M5 20a7 7 0 0 1 14 0"/>
+              </svg>
+            </span>
+            <h3 class="benefit-title">Style For Everyone</h3>
+            <p class="benefit-desc">Balanced catalog spanning men&rsquo;s, women&rsquo;s, streetwear, running, and everyday court essentials.</p>
+          </article>
+
+          <article class="benefit-card">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M6 7h12l1 13H5L6 7z"/>
+                <path d="M9 7a3 3 0 0 1 6 0"/>
+              </svg>
+            </span>
+            <h3 class="benefit-title">Easy Shopping Experience</h3>
+            <p class="benefit-desc">Instant search, quick view modals, UK size selection, and a persistent browser bag with zero friction.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Newsletter-Style Promotional Section (No Email Form) -->
+    <section class="drop-alert-section" aria-labelledby="drop-heading">
+      <div class="container">
+        <div class="drop-alert-card">
+          <div class="drop-alert-copy">
+            <span class="drop-badge">FIRST LOOK &middot; DEMO BANNER</span>
+            <h2 id="drop-heading" class="drop-alert-title">Stay Ahead of Every Drop.</h2>
+            <p class="drop-alert-text">
+              This visual newsletter showcase demonstrates a bold retention band without collecting emails or personal data. Jump straight into the full collection below.
+            </p>
+          </div>
+          <div class="drop-alert-action">
+            <a href="#catalog" class="btn btn-primary btn-lg" data-filter-trigger="new">
+              <span>Browse New Arrivals</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand-logo" href="#home" aria-label="KICKS 365 Home">
+            <svg class="brand-mark" width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="4" fill="#181818" stroke="rgba(255,255,255,0.16)"/>
+              <path d="M9.5 7.5v17M9.5 16l8.5-8.5M13.5 14l8.5 10.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="square"/>
+              <circle cx="23.5" cy="8.5" r="2.6" fill="#FF4D00"/>
+            </svg>
+            <span class="brand-text">KICKS <span class="brand-accent">365</span></span>
+          </a>
+          <p class="footer-tagline">
+            A modern streetwear footwear storefront demonstration built with pure HTML5, CSS3, and Vanilla JavaScript.
+          </p>
+          <div class="footer-socials" aria-label="Social media placeholder icons">
+            <button type="button" class="social-icon-btn" data-social-demo="Instagram" aria-label="Instagram placeholder (demo only)">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+              </svg>
+            </button>
+            <button type="button" class="social-icon-btn" data-social-demo="X" aria-label="X placeholder (demo only)">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M4 4l16 16M20 4L4 20"/>
+              </svg>
+            </button>
+            <button type="button" class="social-icon-btn" data-social-demo="YouTube" aria-label="YouTube placeholder (demo only)">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="2.5" y="5.5" width="19" height="13" rx="3"/>
+                <path d="M10 9.2l5 2.8-5 2.8V9.2z" fill="currentColor" stroke="none"/>
+              </svg>
+            </button>
+            <button type="button" class="social-icon-btn" data-social-demo="Lookbook" aria-label="Lookbook placeholder (demo only)">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M3 12h18M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Shop Categories</h3>
+          <ul class="footer-links">
+            <li><a href="#catalog" data-filter-trigger="Men">Men&rsquo;s Footwear</a></li>
+            <li><a href="#catalog" data-filter-trigger="Women">Women&rsquo;s Footwear</a></li>
+            <li><a href="#catalog" data-filter-trigger="Running">Running Shoes</a></li>
+            <li><a href="#catalog" data-filter-trigger="Sneakers">Casual Sneakers</a></li>
+            <li><a href="#catalog" data-filter-trigger="Sports">Sports Shoes</a></li>
+            <li><a href="#catalog" data-filter-trigger="Streetwear">Streetwear Collection</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">About the Demo</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Storefront Home</a></li>
+            <li><a href="#categories">Browse Categories</a></li>
+            <li><a href="#catalog">Product Catalog</a></li>
+            <li><button type="button" class="footer-link-btn" id="footer-demo-info-btn">Checkout Notice</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Shopping Experience</h3>
+          <ul class="footer-links">
+            <li><button type="button" class="footer-link-btn" id="footer-search-btn">Search Footwear</button></li>
+            <li><button type="button" class="footer-link-btn" id="footer-cart-btn">View Shopping Bag</button></li>
+            <li><a href="#catalog" data-filter-trigger="new">New Arrivals</a></li>
+            <li><span class="footer-meta-item">Local browser bag only</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-disclaimer">
+          KICKS 365 is a fictional footwear store created for demonstration purposes. Product images, names, prices and offers are illustrative.
+        </p>
+        <p class="footer-copy">&copy; 2026 KICKS 365 &middot; Static Demo</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick View / Product Details Modal -->
+  <dialog id="product-dialog" class="modal-dialog product-dialog" closedby="any" aria-labelledby="pd-title">
+    <div class="product-modal-shell">
+      <button type="button" class="modal-close-btn" data-close-dialog aria-label="Close product details">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="product-modal-grid">
+        <div class="product-modal-media">
+          <img id="pd-image" src="assets/aero-pulse.webp" alt="" width="880" height="660">
+          <span class="discount-badge pd-badge" id="pd-discount">-30%</span>
+        </div>
+
+        <div class="product-modal-body">
+          <div class="pd-meta-row">
+            <span class="pd-category" id="pd-category">Men &middot; Running</span>
+            <span class="pd-rating" id="pd-rating">4.8</span>
+          </div>
+          <h2 id="pd-title" class="pd-title">Product Name</h2>
+
+          <div class="pd-price-row">
+            <span class="pd-price" id="pd-price">&#8377;5,499</span>
+            <span class="pd-orig-price" id="pd-orig-price">&#8377;7,999</span>
+            <span class="pd-discount-text" id="pd-discount-text">31% OFF</span>
+          </div>
+
+          <p class="pd-desc" id="pd-desc"></p>
+
+          <ul class="pd-specs" id="pd-specs"></ul>
+
+          <!-- Size Selector (UK 6–10) -->
+          <div class="pd-option-group">
+            <div class="pd-option-header">
+              <span class="pd-option-label">Select Size</span>
+              <span class="pd-option-selected" id="pd-size-display">UK 8</span>
+            </div>
+            <div class="size-grid" id="pd-size-grid" role="group" aria-label="Available sizes">
+              <button type="button" class="size-btn" data-size="UK 6" aria-pressed="false">UK 6</button>
+              <button type="button" class="size-btn" data-size="UK 7" aria-pressed="false">UK 7</button>
+              <button type="button" class="size-btn is-selected" data-size="UK 8" aria-pressed="true">UK 8</button>
+              <button type="button" class="size-btn" data-size="UK 9" aria-pressed="false">UK 9</button>
+              <button type="button" class="size-btn" data-size="UK 10" aria-pressed="false">UK 10</button>
+            </div>
+          </div>
+
+          <!-- Quantity + Add to Cart -->
+          <div class="pd-action-row">
+            <div class="qty-stepper" aria-label="Quantity selector">
+              <button type="button" class="qty-btn" id="pd-qty-minus" aria-label="Decrease quantity">&minus;</button>
+              <span class="qty-value" id="pd-qty-value" aria-live="polite">1</span>
+              <button type="button" class="qty-btn" id="pd-qty-plus" aria-label="Increase quantity">+</button>
+            </div>
+
+            <button type="button" class="btn btn-primary pd-add-btn" id="pd-add-to-cart">
+              Add to Bag
+            </button>
+          </div>
+
+          <p class="pd-footnote">Illustrative demo product &middot; Stored only in your browser&rsquo;s bag.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Search Overlay Dialog -->
+  <dialog id="search-dialog" class="modal-dialog search-dialog" closedby="any" aria-labelledby="search-dialog-title">
+    <div class="search-modal-shell">
+      <div class="search-modal-head">
+        <h2 id="search-dialog-title" class="search-modal-title">Search Footwear</h2>
+        <button type="button" class="modal-close-btn static-close" data-close-dialog aria-label="Close search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="search-modal-input-wrap">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M20 20l-3.6-3.6"/>
+        </svg>
+        <label for="modal-search-input" class="visually-hidden">Search KICKS 365 catalog</label>
+        <input type="search" id="modal-search-input" placeholder="Try &ldquo;Aero&rdquo;, &ldquo;Volt&rdquo;, &ldquo;Court&rdquo;, &ldquo;Lime&rdquo;..." autocomplete="off">
+      </div>
+      <div class="search-results" id="modal-search-results" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <!-- Slide-Over Shopping Bag Drawer -->
+  <dialog id="cart-dialog" class="cart-drawer" closedby="any" aria-labelledby="cart-dialog-title">
+    <div class="cart-drawer-inner">
+      <div class="cart-head">
+        <div>
+          <h2 id="cart-dialog-title" class="cart-title">Your Bag</h2>
+          <p class="cart-subtitle" id="cart-total-items">0 items</p>
+        </div>
+        <button type="button" class="modal-close-btn static-close" data-close-dialog aria-label="Close shopping bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="cart-body" id="cart-items-container"></div>
+
+      <div class="cart-footer" id="cart-footer" hidden>
+        <div class="cart-summary-row">
+          <span class="cart-summary-label">Estimated Subtotal</span>
+          <span class="cart-summary-value" id="cart-subtotal">&#8377;0</span>
+        </div>
+        <p class="cart-local-note">Saved locally in your browser via <code>localStorage</code>. No data leaves your device.</p>
+        <button type="button" class="btn btn-primary cart-checkout-btn" id="checkout-demo-btn">
+          Proceed to Checkout
+        </button>
+        <button type="button" class="cart-clear-btn" id="cart-clear-btn">Clear Bag</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Checkout Demonstration Dialog -->
+  <dialog id="checkout-dialog" class="modal-dialog checkout-dialog" closedby="any" aria-labelledby="checkout-dialog-title">
+    <div class="checkout-shell">
+      <button type="button" class="modal-close-btn" data-close-dialog aria-label="Close checkout demo notice">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      <span class="demo-pill">DEMO CHECKOUT</span>
+      <h2 id="checkout-dialog-title" class="checkout-title">Ordering Is Disabled in This Demo</h2>
+      <p class="checkout-text">
+        Thank you for exploring <strong>KICKS 365</strong>! Online ordering, payments, shipping calculations, and customer accounts are intentionally not enabled in this static storefront preview.
+      </p>
+      <div class="checkout-summary-box" id="checkout-summary-box"></div>
+      <p class="checkout-sub">
+        No personal, shipping, or payment information is collected or transmitted anywhere.
+      </p>
+      <div class="checkout-actions">
+        <button type="button" class="btn btn-primary" data-close-dialog>Continue Exploring</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-message"></span>
+    <button type="button" class="toast-action" id="toast-action-btn" hidden>View Bag</button>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
